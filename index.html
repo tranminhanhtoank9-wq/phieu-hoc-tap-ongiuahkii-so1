@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu Ôn Tập Tương Tác - Toán 7</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- KaTeX for fast, synchronized Math rendering without layout shifts -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsJOPaH4zfc123yexl136YhOFAeGj5iO+A06uC6W4yIqa1b00R2984MhZ7" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117b0l0gwKpn5x//o4TC4u14y01PeXQfS++Odf2B4ENo4f0" crossorigin="anonymous"></script>
+    
+    <!-- Phosphor Icons for UI -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        /* Base styles */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* Input Styling */
+        .input-box {
+            width: 70px;
+            text-align: center;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px;
+            outline: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .input-box:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+        .input-correct { border-color: #22c55e !important; background-color: #f0fdf4; color: #166534; font-weight: bold;}
+        .input-wrong { border-color: #ef4444 !important; background-color: #fef2f2; animation: shake 0.4s; }
+        .input-revealed { border-color: #eab308 !important; background-color: #fefce8; color: #854d0e; font-weight: bold;}
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+        
+        /* Table Styling - Fixed layout to prevent jumping */
+        table { border-collapse: collapse; width: 100%; margin: 16px 0; table-layout: fixed; }
+        th, td { border: 1px solid #e2e8f0; padding: 12px; text-align: center; vertical-align: middle; }
+        th { background-color: #f8fafc; font-weight: bold; color: #475569;}
+        td { background-color: #ffffff; }
+        
+        /* Blocks */
+        .hint-block { border-left: 4px solid #f59e0b; background-color: #fffbeb; padding: 16px; margin-top: 16px; border-radius: 0 12px 12px 0; display: none; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+        .sos-block { border-left: 4px solid #3b82f6; background-color: #eff6ff; padding: 16px; margin-top: 16px; border-radius: 0 12px 12px 0; display: none; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+        
+        /* Buttons */
+        .btn { transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn:active { transform: scale(0.96); }
+        
+        /* KaTeX overrides */
+        .katex { font-size: 1.1em; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased pb-20">
+
+    <div class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 mt-4">
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 mb-3 tracking-tight">ĐỀ ÔN TẬP SỐ 1</h1>
+            <p class="text-slate-500 font-medium mb-6 text-lg">Môn: Toán 7 - Thời gian: 30 phút</p>
+            <div class="flex flex-wrap justify-center gap-3 text-sm font-medium">
+                <div class="flex items-center gap-1.5 bg-blue-50 text-blue-700 px-4 py-1.5 rounded-full border border-blue-100"><i class="ph-fill ph-check-circle text-lg"></i> Tỉ lệ thuận / nghịch</div>
+                <div class="flex items-center gap-1.5 bg-green-50 text-green-700 px-4 py-1.5 rounded-full border border-green-100"><i class="ph-fill ph-triangle text-lg"></i> Tam giác cân</div>
+                <div class="flex items-center gap-1.5 bg-purple-50 text-purple-700 px-4 py-1.5 rounded-full border border-purple-100"><i class="ph-fill ph-ruler text-lg"></i> Đường trung trực</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="app-container" class="space-y-8">
+            <!-- Questions injected via JS -->
+        </main>
+
+        <!-- Submit Button -->
+        <div class="mt-12 text-center">
+            <button onclick="finishSession()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-10 rounded-2xl shadow-lg hover:shadow-xl transition-all text-lg flex items-center justify-center mx-auto gap-2 btn">
+                <i class="ph-fill ph-flag-checkered text-2xl"></i> Nộp Bài & Tổng Kết
+            </button>
+        </div>
+
+        <!-- Summary Modal -->
+        <div id="summary-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition-opacity">
+            <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-8 transform transition-all">
+                <div class="text-center mb-8">
+                    <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-5 text-4xl shadow-inner">
+                        <i class="ph-fill ph-confetti"></i>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-slate-800">Tổng Kết Buổi Học</h2>
+                </div>
+                <div id="summary-content" class="space-y-5 text-lg">
+                    <!-- Summary content -->
+                </div>
+                <div class="mt-10 text-center">
+                    <button onclick="closeSummary()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-8 rounded-xl transition-colors shadow-md btn">
+                        Đóng và Xem lại bài
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Note: double backslashes for MathJax/KaTeX inside JS template strings.
+        const questions = [
+            {
+                id: 'bai1',
+                title: 'Bài 1: Đại lượng tỉ lệ thuận',
+                type: 'algebra',
+                content: `
+                    <p class="mb-3 text-lg">Cho bảng sau, biết $x$ và $y$ là hai đại lượng tỉ lệ thuận.</p>
+                    <div class="overflow-x-auto bg-white rounded-xl">
+                        <table>
+                            <tr>
+                                <th class="text-xl">$x$</th>
+                                <td class="text-lg">9</td>
+                                <td><input type="text" class="input-box" data-ans="-12" data-qid="bai1"></td>
+                                <td class="text-lg">-27</td>
+                                <td><input type="text" class="input-box" data-ans="-15" data-qid="bai1"></td>
+                                <td><input type="text" class="input-box" data-ans="18" data-qid="bai1"></td>
+                                <td><input type="text" class="input-box" data-ans="27" data-qid="bai1"></td>
+                            </tr>
+                            <tr>
+                                <th class="text-xl">$y$</th>
+                                <td class="text-lg">-3</td>
+                                <td class="text-lg">4</td>
+                                <td><input type="text" class="input-box" data-ans="9" data-qid="bai1"></td>
+                                <td class="text-lg">5</td>
+                                <td class="text-lg">-6</td>
+                                <td class="text-lg">-9</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="mt-4 font-medium text-blue-600 bg-blue-50 inline-block px-4 py-2 rounded-lg"><i class="ph-fill ph-info align-middle mr-1"></i> Ghi chú: Nhập số vào ô trống và nhấn Enter để kiểm tra.</p>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-lightbulb align-middle mr-2"></i>Gợi ý tư duy:</div>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li>Vì $x$ tỉ lệ thuận với $y$, ta có công thức: $x = k \\cdot y$.</li>
+                        <li>Dựa vào cột đầu tiên (đã có đủ $x$ và $y$), hãy thay $x = 9$ và $y = -3$ vào công thức để tìm hệ số $k$.</li>
+                        <li>Khi có $k$, ta có công thức cụ thể. Dùng nó để tính các ô còn lại. Ví dụ: Nếu biết $y=5$, thay vào công thức để tìm $x$.</li>
+                    </ul>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-3 text-slate-700">
+                        <p><b>a)</b> Vì $x$ tỉ lệ thuận với $y$ nên: $x = k \\cdot y$.</p>
+                        <p>Thay $x=9, y=-3$ vào, ta có: $9 = k \\cdot (-3) \\Rightarrow k = -3$.</p>
+                        <p>Vậy công thức mô tả quan hệ $x$ đối với $y$ là: <b>$x = -3y$</b>.</p>
+                        <p><b>b)</b> Từ $x = -3y \\Rightarrow y = \\frac{-1}{3}x$.</p>
+                        <p><b>c)</b> Áp dụng $x=-3y$ để tìm $x$ khi biết $y$:<br>
+                        • Khi $y=5 \\Rightarrow x = -3 \\cdot 5 = -15$<br>
+                        • Khi $y=-6 \\Rightarrow x = -3 \\cdot (-6) = 18$<br>
+                        • Khi $y=-9 \\Rightarrow x = -3 \\cdot (-9) = 27$</p>
+                        <p>Áp dụng $y = \\frac{-1}{3}x$ để tìm $y$ khi biết $x$:<br>
+                        • Khi $x=12 \\Rightarrow y = \\frac{-1}{3} \\cdot 12 = -4$<br>
+                        • Khi $x=-27 \\Rightarrow y = \\frac{-1}{3} \\cdot (-27) = 9$</p>
+                    </div>
+                `,
+                topic: 'Đại lượng tỉ lệ thuận'
+            },
+            {
+                id: 'bai2',
+                title: 'Bài 2: Tính số đo góc của tam giác',
+                type: 'algebra',
+                content: `
+                    <p class="mb-5 text-lg">Số đo ba góc $M, N, P$ của $\\Delta MNP$ tỉ lệ với $5; 7; 8$. Tính số đo ba góc của tam giác đó.</p>
+                    <div class="flex flex-wrap gap-6 items-center bg-slate-50 p-6 rounded-xl border border-slate-200 justify-center">
+                        <div class="flex items-center gap-2 text-xl font-semibold text-slate-700">
+                            <span>$\\widehat{M} =$</span> 
+                            <input type="text" class="input-box w-20" data-ans="45" data-qid="bai2"> 
+                            <span>$^\\circ$</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xl font-semibold text-slate-700">
+                            <span>$\\widehat{N} =$</span> 
+                            <input type="text" class="input-box w-20" data-ans="63" data-qid="bai2"> 
+                            <span>$^\\circ$</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-xl font-semibold text-slate-700">
+                            <span>$\\widehat{P} =$</span> 
+                            <input type="text" class="input-box w-20" data-ans="72" data-qid="bai2"> 
+                            <span>$^\\circ$</span>
+                        </div>
+                    </div>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-lightbulb align-middle mr-2"></i>Gợi ý tư duy:</div>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li>Kiến thức nền: Tổng 3 góc trong một tam giác luôn bằng $180^\\circ$ ($\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$)</li>
+                        <li>Đề bài cho tỉ lệ với 5; 7; 8, ta lập được dãy tỉ số bằng nhau: $\\frac{\\widehat{M}}{5} = \\frac{\\widehat{N}}{7} = \\frac{\\widehat{P}}{8}$.</li>
+                        <li>Áp dụng tính chất dãy tỉ số bằng nhau: cộng các tử lại, cộng các mẫu lại với nhau.</li>
+                    </ul>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-3 text-slate-700">
+                        <p>Gọi số đo 3 góc của $\\Delta MNP$ lần lượt là $\\widehat{M}, \\widehat{N}, \\widehat{P}$ (độ).</p>
+                        <p>Theo đề bài ta có: $\\frac{\\widehat{M}}{5} = \\frac{\\widehat{N}}{7} = \\frac{\\widehat{P}}{8}$ và $\\widehat{M} + \\widehat{N} + \\widehat{P} = 180^\\circ$.</p>
+                        <p>Áp dụng tính chất dãy tỉ số bằng nhau:</p>
+                        <div class="bg-white p-3 rounded-lg border inline-block my-2">
+                            $\\frac{\\widehat{M}}{5} = \\frac{\\widehat{N}}{7} = \\frac{\\widehat{P}}{8} = \\frac{\\widehat{M} + \\widehat{N} + \\widehat{P}}{5+7+8} = \\frac{180^\\circ}{20} = 9^\\circ$
+                        </div>
+                        <p>Suy ra:<br>
+                        • $\\widehat{M} = 9^\\circ \\cdot 5 = 45^\\circ$<br>
+                        • $\\widehat{N} = 9^\\circ \\cdot 7 = 63^\\circ$<br>
+                        • $\\widehat{P} = 9^\\circ \\cdot 8 = 72^\\circ$</p>
+                    </div>
+                `,
+                topic: 'Dãy tỉ số bằng nhau & Tam giác'
+            },
+            {
+                id: 'bai3',
+                title: 'Bài 3: Đại lượng tỉ lệ nghịch',
+                type: 'algebra',
+                content: `
+                    <p class="mb-3 text-lg">Cho biết $x$ và $y$ là hai đại lượng tỉ lệ nghịch.</p>
+                    <div class="overflow-x-auto bg-white rounded-xl">
+                        <table>
+                            <tr>
+                                <th class="text-xl">$x$</th>
+                                <td class="text-lg">3</td>
+                                <td class="text-lg">1</td>
+                                <td class="text-lg">-2</td>
+                                <td><input type="text" class="input-box w-20" data-ans="-2/3" data-alt="-0.66" data-qid="bai3"></td>
+                                <td><input type="text" class="input-box" data-ans="-1" data-qid="bai3"></td>
+                                <td><input type="text" class="input-box" data-ans="12" data-qid="bai3"></td>
+                            </tr>
+                            <tr>
+                                <th class="text-xl">$y$</th>
+                                <td class="text-lg">-4</td>
+                                <td><input type="text" class="input-box" data-ans="-12" data-qid="bai3"></td>
+                                <td><input type="text" class="input-box" data-ans="6" data-qid="bai3"></td>
+                                <td class="text-lg">18</td>
+                                <td class="text-lg">12</td>
+                                <td class="text-lg">-1</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <p class="mt-4 font-medium text-amber-600 bg-amber-50 inline-block px-4 py-2 rounded-lg"><i class="ph-fill ph-warning-circle align-middle mr-1"></i> Lưu ý: Phân số nhập dạng a/b (VD: -2/3)</p>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-lightbulb align-middle mr-2"></i>Gợi ý tư duy:</div>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li>$x$ và $y$ tỉ lệ nghịch nên <b>tích</b> của chúng luôn không đổi: $x \\cdot y = a$.</li>
+                        <li>Dựa vào cột đầu tiên, tính hệ số tỉ lệ $a = 3 \\cdot (-4) = ?$</li>
+                        <li>Biết $a$, để tìm $y$ ta lấy $a \\div x$. Để tìm $x$ ta lấy $a \\div y$.</li>
+                    </ul>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-3 text-slate-700">
+                        <p>Vì $x, y$ tỉ lệ nghịch nên $x \\cdot y = a$.<br>Từ cột 1 ta có: $a = 3 \\cdot (-4) = -12$.</p>
+                        <p>Công thức: $y = \\frac{-12}{x}$ và $x = \\frac{-12}{y}$.</p>
+                        <p>Điền bảng:</p>
+                        <ul class="space-y-1">
+                            <li>• $x=1 \\Rightarrow y = \\frac{-12}{1} = -12$</li>
+                            <li>• $x=-2 \\Rightarrow y = \\frac{-12}{-2} = 6$</li>
+                            <li>• $y=18 \\Rightarrow x = \\frac{-12}{18} = \\frac{-2}{3}$</li>
+                            <li>• $y=12 \\Rightarrow x = \\frac{-12}{12} = -1$</li>
+                            <li>• $y=-1 \\Rightarrow x = \\frac{-12}{-1} = 12$</li>
+                        </ul>
+                    </div>
+                `,
+                topic: 'Đại lượng tỉ lệ nghịch'
+            },
+            {
+                id: 'bai4',
+                title: 'Bài 4: Bài toán thực tế',
+                type: 'algebra',
+                content: `
+                    <p class="mb-5 text-lg">Có 20 công nhân với năng suất làm việc như nhau đóng xong một chiếc tàu trong 60 ngày. Hỏi nếu chỉ còn 12 công nhân thì họ đóng xong chiếc tàu đó trong bao nhiêu ngày?</p>
+                    <div class="flex items-center gap-3 bg-slate-50 p-5 rounded-xl border border-slate-200 w-max">
+                        <span class="text-lg font-semibold text-slate-700">Thời gian:</span> 
+                        <input type="text" class="input-box w-24 text-lg" data-ans="100" data-qid="bai4"> 
+                        <span class="text-lg text-slate-600">ngày.</span>
+                    </div>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-lightbulb align-middle mr-2"></i>Gợi ý tư duy:</div>
+                    <ul class="list-disc pl-6 space-y-2 text-slate-700">
+                        <li>Xác định mối quan hệ: Số công nhân và thời gian hoàn thành là 2 đại lượng tỉ lệ thuận hay tỉ lệ nghịch? Càng ít người làm thì thời gian càng lâu $\\Rightarrow$ Tỉ lệ nghịch.</li>
+                        <li>Gọi số ngày 12 công nhân làm xong là $x$. Áp dụng tính chất: $12 \\cdot x = 20 \\cdot 60$.</li>
+                    </ul>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-3 text-slate-700">
+                        <p>Gọi thời gian để 12 công nhân đóng xong chiếc tàu là $x$ (ngày) ($x > 0$).</p>
+                        <p>Vì khối lượng công việc không đổi, số công nhân và thời gian hoàn thành là hai đại lượng tỉ lệ nghịch.</p>
+                        <p>Theo tính chất đại lượng tỉ lệ nghịch ta có:</p>
+                        <div class="bg-white p-3 rounded-lg border inline-block my-1 font-semibold">
+                            $12 \\cdot x = 20 \\cdot 60$<br>
+                            $12 \\cdot x = 1200$<br>
+                            $x = 1200 : 12 = 100$ (thỏa mãn)
+                        </div>
+                        <p class="font-bold text-slate-800">Vậy 12 công nhân đóng xong trong 100 ngày.</p>
+                    </div>
+                `,
+                topic: 'Bài toán thực tế tỉ lệ nghịch'
+            },
+            {
+                id: 'bai5',
+                title: 'Bài 5: Tam giác cân',
+                type: 'geometry',
+                content: `
+                    <div class="text-lg space-y-3">
+                        <p>Cho $\\Delta ABC$ cân tại $A$.</p>
+                        <p><b>a)</b> Nếu $\\widehat{B}=70^\\circ$, tính số đo các góc $\\widehat{A}$ và $\\widehat{C}$.</p>
+                        <p><b>b)</b> Nếu $\\widehat{A}=50^\\circ$, tính số đo các góc $\\widehat{B}$ và $\\widehat{C}$.</p>
+                    </div>
+                    <div class="mt-4 text-slate-500 italic"><i class="ph-fill ph-info align-middle mr-1"></i> Đối với hình học, học sinh hãy giải ra giấy nháp và bấm "Gợi ý" hoặc "SOS" để so sánh cách tư duy và đáp án nhé.</div>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-tree-structure align-middle mr-2"></i>Sơ đồ tư duy ngược:</div>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300">
+                            <h4 class="font-bold text-amber-700 mb-2">Câu a: Cần tìm $\\widehat{A}, \\widehat{C}$</h4>
+                            <div class="flex flex-col items-center text-center space-y-1">
+                                <div>$\\Delta ABC$ cân tại $A \\Rightarrow \\widehat{C} = \\widehat{B} = 70^\\circ$</div>
+                                <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                                <div>Biết $\\widehat{B}, \\widehat{C}$, dùng định lý tổng 3 góc để tìm $\\widehat{A}$</div>
+                                <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                                <div class="bg-amber-50 px-3 py-1 rounded font-semibold">$\\widehat{A} = 180^\\circ - 70^\\circ - 70^\\circ$</div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300">
+                            <h4 class="font-bold text-amber-700 mb-2">Câu b: Cần tìm $\\widehat{B}, \\widehat{C}$</h4>
+                            <div class="flex flex-col items-center text-center space-y-1">
+                                <div>$\\Delta ABC$ cân tại $A \\Rightarrow \\widehat{B} = \\widehat{C}$</div>
+                                <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                                <div>Tổng 3 góc: $2\\widehat{B} + \\widehat{A} = 180^\\circ$</div>
+                                <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                                <div class="bg-amber-50 px-3 py-1 rounded font-semibold">$\\widehat{B} = \\widehat{C} = \\frac{180^\\circ - \\widehat{A}}{2}$</div>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-4 text-slate-700">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-1">Câu a:</p>
+                            <p>Vì $\\Delta ABC$ cân tại $A$ nên $\\widehat{C} = \\widehat{B} = 70^\\circ$.</p>
+                            <p>Xét $\\Delta ABC$ có: $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (Định lý)</p>
+                            <p>$\\Rightarrow \\widehat{A} + 70^\\circ + 70^\\circ = 180^\\circ \\Rightarrow \\widehat{A} = 180^\\circ - 140^\\circ = 40^\\circ$.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-1">Câu b:</p>
+                            <p>Xét $\\Delta ABC$ có $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$.</p>
+                            <p>Mà $\\widehat{B} = \\widehat{C}$ (Vì $\\Delta ABC$ cân tại $A$).</p>
+                            <p>$\\Rightarrow 50^\\circ + 2\\widehat{B} = 180^\\circ \\Rightarrow 2\\widehat{B} = 130^\\circ \\Rightarrow \\widehat{B} = 65^\\circ$.</p>
+                            <p>Vậy $\\widehat{B} = \\widehat{C} = 65^\\circ$.</p>
+                        </div>
+                    </div>
+                `,
+                topic: 'Tam giác cân'
+            },
+            {
+                id: 'bai6',
+                title: 'Bài 6: Đường trung trực của đoạn thẳng',
+                type: 'geometry',
+                content: `
+                    <div class="text-lg space-y-3">
+                        <p>Cho đoạn thẳng $AB$, điểm $I$ là trung điểm của $AB$. Điểm $M$ nằm trên đường trung trực của $AB$.</p>
+                        <p><b>a)</b> Chứng minh $\\Delta AMI = \\Delta BMI$.</p>
+                        <p><b>b)</b> Biết $MA=5\\text{ cm}$, hãy tìm độ dài đoạn thẳng $MB$ và giải thích.</p>
+                    </div>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-tree-structure align-middle mr-2"></i>Sơ đồ tư duy ngược:</div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300 mb-3">
+                        <h4 class="font-bold text-amber-700 mb-2">Câu a: Cần CM $\\Delta AMI = \\Delta BMI$</h4>
+                        <div class="flex flex-col items-center text-center space-y-1">
+                            <div>Tìm 3 yếu tố bằng nhau</div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <ul class="list-disc text-left pl-5 inline-block">
+                                <li>$AI = BI$ (vì $I$ là trung điểm)</li>
+                                <li>$\\widehat{AIM} = \\widehat{BIM} = 90^\\circ$ (tính chất đường trung trực)</li>
+                                <li>Cạnh $MI$ chung</li>
+                            </ul>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div class="bg-amber-50 px-3 py-1 rounded font-semibold">Trường hợp c-g-c</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300">
+                        <h4 class="font-bold text-amber-700 mb-2">Câu b: Tìm $MB$</h4>
+                        <div>Hãy nhớ lại định lý: "Điểm nằm trên đường trung trực của một đoạn thẳng thì cách đều hai mút của đoạn thẳng đó". Suy ra quan hệ giữa $MA$ và $MB$ là gì?</div>
+                    </div>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-4 text-slate-700">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-1">a) Xét $\\Delta AMI$ và $\\Delta BMI$ có:</p>
+                            <ul class="list-disc pl-5">
+                                <li>$AI = BI$ (Vì $I$ là trung điểm của $AB$)</li>
+                                <li>$\\widehat{AIM} = \\widehat{BIM} = 90^\\circ$ (Vì $M$ nằm trên đường trung trực của $AB$ nên $MI \\perp AB$)</li>
+                                <li>$MI$ là cạnh chung</li>
+                            </ul>
+                            <p class="font-semibold mt-2">$\\Rightarrow \\Delta AMI = \\Delta BMI$ (c-g-c).</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-1">b) Tính $MB$:</p>
+                            <p><b>Cách 1:</b> Từ câu a ta có $\\Delta AMI = \\Delta BMI \\Rightarrow MB = MA = 5\\text{ cm}$ (hai cạnh tương ứng).</p>
+                            <p><b>Cách 2:</b> Vì điểm $M$ nằm trên đường trung trực của đoạn thẳng $AB$ nên $M$ cách đều $A$ và $B$ (tính chất đường trung trực).</p>
+                            <p>Do đó: $MB = MA = 5\\text{ cm}$.</p>
+                        </div>
+                    </div>
+                `,
+                topic: 'Đường trung trực của đoạn thẳng'
+            },
+            {
+                id: 'bai7',
+                title: 'Bài 7: Đường trung trực trong tam giác vuông',
+                type: 'geometry',
+                content: `
+                    <div class="text-lg space-y-3">
+                        <p>Cho $\\Delta ABC$ vuông tại $A$, kẻ đường cao $AH$. Trên cạnh $AC$ lấy điểm $K$ sao cho $AK=AH$. Kẻ $KD \\perp AC$ (với $D \\in BC$).</p>
+                        <p><b>a)</b> Chứng minh $\\Delta AHD = \\Delta AKD$.</p>
+                        <p><b>b)</b> Chứng minh $AD$ là đường trung trực của đoạn thẳng $HK$.</p>
+                    </div>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-tree-structure align-middle mr-2"></i>Sơ đồ tư duy ngược:</div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300 mb-3">
+                        <h4 class="font-bold text-amber-700 mb-2">Câu a: Cần CM $\\Delta AHD = \\Delta AKD$</h4>
+                        <div class="flex flex-col items-center text-center space-y-1">
+                            <div>Đây là 2 tam giác vuông (Vì $AH \\perp BC$ và $KD \\perp AC$)</div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <ul class="list-disc text-left pl-5 inline-block">
+                                <li>Cạnh huyền $AD$ chung.</li>
+                                <li>Cạnh góc vuông $AH = AK$ (Gt)</li>
+                            </ul>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div class="bg-amber-50 px-3 py-1 rounded font-semibold">Trường hợp Cạnh huyền - Cạnh góc vuông</div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300">
+                        <h4 class="font-bold text-amber-700 mb-2">Câu b: CM $AD$ là trung trực của $HK$</h4>
+                        <div class="flex flex-col items-center text-center space-y-1">
+                            <div>Cần chứng minh điểm $A$ và điểm $D$ cùng cách đều 2 đầu mút $H, K$.</div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div>$AH = AK$ (Gt) VÀ $DH = DK$ (Từ 2 tam giác bằng nhau ở câu a)</div>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-4 text-slate-700">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-2">a) Chứng minh $\\Delta AHD = \\Delta AKD$:</p>
+                            <p>Ta có: $\\widehat{AHD} = 90^\\circ$ (vì $AH \\perp BC$) và $\\widehat{AKD} = 90^\\circ$ (vì $KD \\perp AC$).</p>
+                            <p>Xét tam giác vuông $AHD$ và tam giác vuông $AKD$ có:</p>
+                            <ul class="list-disc pl-5">
+                                <li>$AD$ là cạnh huyền chung.</li>
+                                <li>$AH = AK$ (Giả thiết).</li>
+                            </ul>
+                            <p class="font-semibold mt-2">$\\Rightarrow \\Delta AHD = \\Delta AKD$ (Cạnh huyền - Cạnh góc vuông).</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <p class="font-bold mb-2">b) Chứng minh $AD$ là đường trung trực của $HK$:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>Ta có $AH = AK$ (Gt) $\\Rightarrow$ Điểm $A$ thuộc đường trung trực của đoạn thẳng $HK$ (1).</li>
+                                <li>Mặt khác $\\Delta AHD = \\Delta AKD$ (cmt) $\\Rightarrow DH = DK$ (hai cạnh tương ứng). $\\Rightarrow$ Điểm $D$ thuộc đường trung trực của đoạn thẳng $HK$ (2).</li>
+                            </ul>
+                            <p class="font-semibold mt-2">Từ (1) và (2) kết luận: Đường thẳng $AD$ là đường trung trực của đoạn thẳng $HK$.</p>
+                        </div>
+                    </div>
+                `,
+                topic: 'Tính chất đường trung trực'
+            },
+            {
+                id: 'bai8',
+                title: 'Bài 8: Bài toán Hình học tổng hợp',
+                type: 'geometry',
+                content: `
+                    <p class="mb-3 text-lg">Cho $\\Delta ABC$ có $\\widehat{A}=100^\\circ$. Các đường trung trực của $AB$ và $AC$ cắt cạnh $BC$ lần lượt tại $E$ và $F$. Tính số đo góc $\\widehat{EAF}$.</p>
+                `,
+                hint: `
+                    <div class="font-bold text-amber-800 mb-3 text-lg"><i class="ph-fill ph-tree-structure align-middle mr-2"></i>Sơ đồ tư duy ngược:</div>
+                    <div class="bg-white p-4 rounded-xl border-2 border-dashed border-amber-300">
+                        <div class="flex flex-col items-center text-center space-y-2">
+                            <div class="font-semibold">Cần tính góc $\\widehat{EAF}$</div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div>Dựa vào hình vẽ: $\\widehat{EAF} = \\widehat{BAC} - (\\widehat{EAB} + \\widehat{FAC})$. Biết $\\widehat{BAC} = 100^\\circ$, ta cần tính $\\widehat{EAB} + \\widehat{FAC}$</div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div class="text-left bg-amber-50 p-2 rounded w-full">
+                                <li>$E \\in$ trung trực $AB \\Rightarrow \\Delta EAB$ cân $\\Rightarrow \\widehat{EAB} = \\widehat{B}$</li>
+                                <li>$F \\in$ trung trực $AC \\Rightarrow \\Delta FAC$ cân $\\Rightarrow \\widehat{FAC} = \\widehat{C}$</li>
+                            </div>
+                            <div class="text-amber-500"><i class="ph-bold ph-arrow-down"></i></div>
+                            <div class="font-semibold">Vậy $\\widehat{EAB} + \\widehat{FAC} = \\widehat{B} + \\widehat{C} = 180^\\circ - 100^\\circ = 80^\\circ$.</div>
+                        </div>
+                    </div>
+                `,
+                solution: `
+                    <div class="font-bold text-blue-800 mb-3 text-lg"><i class="ph-fill ph-graduation-cap align-middle mr-2"></i>Lời giải chi tiết:</div>
+                    <div class="space-y-3 text-slate-700">
+                        <p>Ta có điểm $E$ nằm trên đường trung trực của $AB$ nên $EA = EB$.</p>
+                        <p>Do đó $\\Delta EAB$ cân tại $E \\Rightarrow \\widehat{EAB} = \\widehat{B}$.</p>
+                        <p>Tương tự, điểm $F$ nằm trên đường trung trực của $AC$ nên $FA = FC$.</p>
+                        <p>Do đó $\\Delta FAC$ cân tại $F \\Rightarrow \\widehat{FAC} = \\widehat{C}$.</p>
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 my-2">
+                            <p>Xét $\\Delta ABC$ có: $\\widehat{A} + \\widehat{B} + \\widehat{C} = 180^\\circ$ (Định lý tổng 3 góc).</p>
+                            <p>$\\Rightarrow \\widehat{B} + \\widehat{C} = 180^\\circ - 100^\\circ = 80^\\circ$.</p>
+                            <p>Mặt khác: $\\widehat{EAB} + \\widehat{FAC} = \\widehat{B} + \\widehat{C} = 80^\\circ$.</p>
+                        </div>
+                        <p>Dựa vào hình vẽ, ta có: $\\widehat{EAF} = \\widehat{BAC} - (\\widehat{EAB} + \\widehat{FAC})$</p>
+                        <p class="font-bold text-slate-800">$\\Rightarrow \\widehat{EAF} = 100^\\circ - 80^\\circ = 20^\\circ$.</p>
+                    </div>
+                `,
+                topic: 'Góc & Trung trực'
+            }
+        ];
+
+        // State tracking
+        const state = {};
+        questions.forEach(q => {
+            state[q.id] = { attempts: 0, inputs: {}, usedSOS: false, usedHint: false };
+        });
+
+        // Initialize App
+        function initApp() {
+            const container = document.getElementById('app-container');
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 hover:shadow-md transition-shadow";
+                card.innerHTML = `
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">${q.title}</h2>
+                    <div class="text-slate-700 math-content">${q.content}</div>
+                    
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        ${q.type === 'algebra' ? `<button onclick="checkAnswers('${q.id}')" class="btn bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl font-medium shadow-sm"><i class="ph ph-check-circle text-xl"></i> Kiểm tra</button>` : ''}
+                        <button onclick="toggleHint('${q.id}')" class="btn bg-amber-500 hover:bg-amber-600 text-white px-6 py-2.5 rounded-xl font-medium shadow-sm"><i class="ph ph-lightbulb text-xl"></i> Gợi ý</button>
+                        <button onclick="toggleSOS('${q.id}')" class="btn bg-rose-500 hover:bg-rose-600 text-white px-6 py-2.5 rounded-xl font-medium shadow-sm"><i class="ph ph-lifebuoy text-xl"></i> Giải cứu SOS</button>
+                    </div>
+
+                    <div id="hint-${q.id}" class="hint-block math-content">
+                        ${q.hint}
+                    </div>
+                    
+                    <div id="sos-${q.id}" class="sos-block math-content">
+                        ${q.solution}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add Event Listeners for inputs
+            document.querySelectorAll('.input-box').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        checkAnswers(this.dataset.qid);
+                    }
+                });
+            });
+
+            // Trigger KaTeX render
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ],
+                throwOnError : false
+            });
+        }
+
+        function checkAnswers(qId) {
+            const inputs = document.querySelectorAll(`input[data-qid="${qId}"]`);
+            let allCorrect = true;
+            let hasEmpty = false;
+
+            state[qId].attempts++;
+
+            inputs.forEach(input => {
+                const val = input.value.trim().replace(/\s/g, '');
+                const expected = input.dataset.ans;
+                const alt = input.dataset.alt;
+                
+                if (val === '') {
+                    hasEmpty = true;
+                    input.className = "input-box"; // reset
+                    return;
+                }
+
+                if (val === expected || val === alt) {
+                    input.className = "input-box input-correct";
+                    input.readOnly = true;
+                } else {
+                    allCorrect = false;
+                    input.className = "input-box input-wrong";
+                    setTimeout(() => { if(input.classList.contains('input-wrong')) input.classList.remove('input-wrong'); }, 400);
+                }
+            });
+
+            if (hasEmpty && !allCorrect) {
+                return; // Let them try to fill everything first
+            }
+
+            if (!allCorrect && state[qId].attempts >= 3) {
+                // Auto reveal
+                inputs.forEach(input => {
+                    if (!input.classList.contains('input-correct')) {
+                        input.value = input.dataset.ans;
+                        input.className = "input-box input-revealed";
+                        input.readOnly = true;
+                    }
+                });
+                state[qId].usedSOS = true;
+                document.getElementById(`sos-${qId}`).style.display = 'block';
+            }
+        }
+
+        function toggleHint(qId) {
+            const hintBlock = document.getElementById(`hint-${qId}`);
+            hintBlock.style.display = hintBlock.style.display === 'block' ? 'none' : 'block';
+            state[qId].usedHint = true;
+        }
+
+        function toggleSOS(qId) {
+            const sosBlock = document.getElementById(`sos-${qId}`);
+            sosBlock.style.display = sosBlock.style.display === 'block' ? 'none' : 'block';
+            state[qId].usedSOS = true;
+        }
+
+        function finishSession() {
+            let mastered = [];
+            let needsReview = [];
+
+            questions.forEach(q => {
+                let s = state[q.id];
+                if (q.type === 'algebra') {
+                    const inputs = document.querySelectorAll(`input[data-qid="${q.id}"]`);
+                    let perfectlySolved = true;
+                    inputs.forEach(i => {
+                        if (i.classList.contains('input-revealed') || !i.classList.contains('input-correct')) {
+                            perfectlySolved = false;
+                        }
+                    });
+
+                    if (perfectlySolved && !s.usedSOS) {
+                        if (!mastered.includes(q.topic)) mastered.push(q.topic);
+                    } else {
+                        if (!needsReview.includes(q.topic)) needsReview.push(q.topic);
+                    }
+                } else {
+                    if (s.usedSOS) {
+                        if (!needsReview.includes(q.topic)) needsReview.push(q.topic);
+                    } else {
+                        if (!mastered.includes(q.topic)) mastered.push(q.topic);
+                    }
+                }
+            });
+
+            // Resolve overlapping tags
+            mastered = mastered.filter(t => !needsReview.includes(t));
+
+            const summaryContent = document.getElementById('summary-content');
+            let html = ``;
+            
+            if (mastered.length > 0) {
+                html += `
+                    <div class="bg-green-50 border border-green-200 rounded-2xl p-5 shadow-sm">
+                        <h3 class="font-bold text-green-800 mb-3 text-xl flex items-center"><i class="ph-fill ph-star mr-2 text-2xl"></i> Nội dung con đã nắm vững:</h3>
+                        <ul class="list-disc pl-6 text-green-700 font-medium">
+                            ${mastered.map(t => `<li class="mb-1">${t}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            if (needsReview.length > 0) {
+                html += `
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 shadow-sm">
+                        <h3 class="font-bold text-amber-800 mb-3 text-xl flex items-center"><i class="ph-fill ph-target mr-2 text-2xl"></i> Nội dung con cần rèn luyện thêm:</h3>
+                        <ul class="list-disc pl-6 text-amber-700 font-medium">
+                            ${needsReview.map(t => `<li class="mb-1">${t}</li>`).join('')}
+                        </ul>
+                        <p class="text-sm text-amber-600 mt-3 font-semibold italic bg-amber-100/50 p-2 rounded inline-block">*Hãy xem lại kỹ các bài tập đã sử dụng nút "SOS" nhé!</p>
+                    </div>
+                `;
+            }
+
+            if (mastered.length === 0 && needsReview.length === 0) {
+                 html += `<p class="text-center text-slate-500 font-medium">Con chưa hoàn thành đủ bài để đánh giá. Hãy thử làm thêm nhé!</p>`;
+            } else if (mastered.length > 0 && needsReview.length === 0) {
+                 html += `<div class="text-center font-bold text-blue-600 text-2xl mt-4 bg-blue-50 py-4 rounded-xl border border-blue-100">Xuất sắc! Con đã nắm vững 100% kiến thức!</div>`;
+            }
+
+            summaryContent.innerHTML = html;
+            document.getElementById('summary-modal').classList.remove('hidden');
+        }
+
+        function closeSummary() {
+            document.getElementById('summary-modal').classList.add('hidden');
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
